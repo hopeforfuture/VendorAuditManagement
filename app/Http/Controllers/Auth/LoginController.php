@@ -15,6 +15,9 @@ class LoginController extends Controller
         $controller = new AuthController();
         $response = $controller->login($request);
         $response = json_decode(json_encode($response), true);
+        echo "<pre>";
+        print_r($response);
+        die;
         // Call your API (adjust the URL to match your API)
         
 
