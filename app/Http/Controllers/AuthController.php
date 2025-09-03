@@ -61,7 +61,8 @@ class AuthController extends Controller
 
         if (! $user || ! Hash::check($request->password, $user->password)) {
             return response()->json([
-                'errors' => 'Authentication failed'
+                'errors' => 'Authentication failed',
+                'msg'    => 'failed'
             ], 500);
         }
 
@@ -71,6 +72,7 @@ class AuthController extends Controller
         return response()->json([
             'access_token' => $token,
             'token_type' => 'Bearer',
+            'msg'        => 'success'
         ]);
     }
 
